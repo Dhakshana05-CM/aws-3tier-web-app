@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Directory | Cloud Project</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #232f3e;
+            color: #fff;
+            padding: 20px 40px;
+        }
+        header h1 { margin: 0; font-size: 22px; }
+        header span { color: #ff9900; }
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+        form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        input {
+            padding: 10px;
+            border: 1px solid #d5dbdb;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            grid-column: span 2;
+            background: #ff9900;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 10px; border-bottom: 1px solid #eee; font-size: 14px; }
+        th { background: #eaeded; }
+        a.del { color: #d13212; text-decoration: none; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Employee <span>Directory</span> &mdash; 3-Tier AWS Project</h1>
+    </header>
+    <div class="container">
+        <div class="card">
+            <h3>Add Employee</h3>
+            <form action="/add" method="POST">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="text" name="department" placeholder="Department" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="text" name="role" placeholder="Role" required>
+                <button type="submit">Add Employee</button>
+            </form>
+        </div>
+        <div class="card">
+            <h3>Employee List</h3>
+            <table>
+                <tr><th>Name</th><th>Department</th><th>Email</th><th>Role</th><th></th></tr>
+                {% for emp in employees %}
+                <tr>
+                    <td>{{ emp.name }}</td>
+                    <td>{{ emp.department }}</td>
+                    <td>{{ emp.email }}</td>
+                    <td>{{ emp.role }}</td>
+                    <td><a class="del" href="/delete/{{ emp.id }}">Delete</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>
