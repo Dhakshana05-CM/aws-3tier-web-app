@@ -110,6 +110,10 @@ def delete_employee(emp_id):
     return redirect(url_for("index"))
 
 
-if __name__ == "__main__":
+try:
     init_db()
+except Exception as e:
+    print("DB init failed:", e)
+
+if __name__ == "__main__":
     app.run(host="0.0.0.0", port=80)
