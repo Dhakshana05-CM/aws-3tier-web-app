@@ -9,6 +9,10 @@ dnf install -y python3-pip git
 mkdir -p /opt/app
 cd /opt/app
 
+git clone https://github.com/Dhakshana05-CM/aws-3tier-web-app.git /tmp/repo
+cp -r /tmp/repo/app/* /opt/app/
+python3 -m pip install -r /opt/app/requirements.txt
+
 # In real use: replace this with `git clone <your-repo>` or an S3 copy of the app/ folder.
 # For now this expects the app files to be uploaded to S3 and pulled down, or baked into an AMI.
 # Placeholder marker - see DEPLOYMENT_GUIDE.md step "Deploy app code to EC2".
@@ -38,4 +42,4 @@ EOF
 
 systemctl daemon-reload
 systemctl enable empapp
-# systemctl start empapp   # uncomment once app code has been deployed to /opt/app
+systemctl start empapp
